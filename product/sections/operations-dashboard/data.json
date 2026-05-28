@@ -1,0 +1,33 @@
+{
+  "_meta": {
+    "models": {
+      "DashboardStats": "Aggregated metrics for the current release phase.",
+      "PriorityData": "Distribution counts of issues across all priority levels.",
+      "TelemetryNode": "Mock data representing a system component's status or trend."
+    },
+    "relationships": [
+      "DashboardStats are derived from all Issues in the Active Release.",
+      "PriorityData reflects the current state of the Issue tracker."
+    ]
+  },
+  "readinessScore": 88,
+  "status": "OPTIMUM_FLOW_STABLE",
+  "metrics": {
+    "blockers": 4,
+    "pending": 12,
+    "unassigned": 8,
+    "totalItems": 142
+  },
+  "priorityDistribution": [
+    { "label": "Blocker", "count": 4, "color": "rose" },
+    { "label": "High", "count": 28, "color": "orange" },
+    { "label": "Medium", "count": 56, "color": "amber" },
+    { "label": "Low", "count": 54, "color": "cyan" }
+  ],
+  "history": [
+    { "timestamp": "2024-05-28T08:00:00Z", "score": 82 },
+    { "timestamp": "2024-05-28T09:00:00Z", "score": 84 },
+    { "timestamp": "2024-05-28T10:00:00Z", "score": 85 },
+    { "timestamp": "2024-05-28T11:00:00Z", "score": 88 }
+  ]
+}

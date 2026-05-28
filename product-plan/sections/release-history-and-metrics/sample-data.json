@@ -1,0 +1,64 @@
+{
+  "_meta": {
+    "models": {
+      "ReleaseRecord": "A historical or current release cycle with its associated metadata and status.",
+      "MetricTrend": "Data points representing performance trends over multiple releases."
+    },
+    "relationships": [
+      "ReleaseRecord contains many Issues (referenced historically).",
+      "MetricTrend aggregates data from multiple ReleaseRecords."
+    ]
+  },
+  "metrics": {
+    "releasesCompleted": 128,
+    "avgCycleTime": "4.2 Days",
+    "successRate": "98.4%",
+    "rollbacks": 1
+  },
+  "releases": [
+    {
+      "version": "v2.4.0-rc3",
+      "status": "Active",
+      "releaseDate": "2024-05-28T14:32:00Z",
+      "issueCount": 42
+    },
+    {
+      "version": "v2.3.9-stable",
+      "status": "Completed",
+      "releaseDate": "2024-05-15T09:15:22Z",
+      "issueCount": 156
+    },
+    {
+      "version": "v2.3.8-hotfix",
+      "status": "Rolled Back",
+      "releaseDate": "2024-05-10T21:04:11Z",
+      "issueCount": 3
+    },
+    {
+      "version": "v2.3.7-stable",
+      "status": "Completed",
+      "releaseDate": "2024-05-01T11:20:45Z",
+      "issueCount": 88
+    },
+    {
+      "version": "v2.3.6-stable",
+      "status": "Completed",
+      "releaseDate": "2024-04-15T16:45:00Z",
+      "issueCount": 112
+    }
+  ],
+  "trends": {
+    "blockerResolutionTime": [
+      { "release": "v2.3.4", "hours": 4.5 },
+      { "release": "v2.3.5", "hours": 3.8 },
+      { "release": "v2.3.6", "hours": 4.1 },
+      { "release": "v2.3.7", "hours": 3.2 }
+    ],
+    "bugsPerSprint": [
+      { "release": "v2.3.4", "count": 140 },
+      { "release": "v2.3.5", "count": 125 },
+      { "release": "v2.3.6", "count": 112 },
+      { "release": "v2.3.7", "count": 88 }
+    ]
+  }
+}

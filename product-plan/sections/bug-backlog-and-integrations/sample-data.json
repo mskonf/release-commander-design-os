@@ -1,0 +1,83 @@
+{
+  "_meta": {
+    "models": {
+      "BacklogIssue": "A bug deferred from the immediate release cycle, stored for future tracking or integration."
+    },
+    "relationships": [
+      "BacklogIssue can be promoted to an Active Issue.",
+      "BacklogIssue tracks synchronization status with JIRA and Discord."
+    ]
+  },
+  "issues": [
+    {
+      "id": "RLS-365",
+      "title": "Minor UI alignment issue in footer on Safari mobile",
+      "description": "The copyright text is shifted 4px to the left on iPhone 13 Pro Safari. Does not affect functionality.",
+      "priority": "P3-LOW",
+      "status": "Next Sprint",
+      "reporter": {
+        "name": "Sarah Chen",
+        "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah"
+      },
+      "isSyncedToDiscord": true,
+      "isSyncedToJira": false,
+      "createdAt": "2024-05-25T14:20:00Z"
+    },
+    {
+      "id": "RLS-358",
+      "title": "Documentation typo in API v2.1 integration guide",
+      "description": "Typo in section 4.2: 'authenication' instead of 'authentication'.",
+      "priority": "P3-LOW",
+      "status": "Next Sprint",
+      "reporter": {
+        "name": "Mike Smith",
+        "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Mike"
+      },
+      "isSyncedToDiscord": false,
+      "isSyncedToJira": true,
+      "createdAt": "2024-05-24T10:15:00Z"
+    },
+    {
+      "id": "RLS-350",
+      "title": "Legacy browser warning icon too small",
+      "description": "The warning icon for IE11 users is rendering at 12px instead of 16px.",
+      "priority": "P3-LOW",
+      "status": "Next Sprint",
+      "reporter": {
+        "name": "Elena Rossi",
+        "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Elena"
+      },
+      "isSyncedToDiscord": true,
+      "isSyncedToJira": true,
+      "createdAt": "2024-05-23T09:45:00Z"
+    },
+    {
+      "id": "RLS-342",
+      "title": "Optional profile field 'Bio' has no character limit",
+      "description": "The bio field allows unlimited text, though it is truncated in the UI correctly. Should probably have a soft limit of 500 chars.",
+      "priority": "P3-LOW",
+      "status": "Next Sprint",
+      "reporter": {
+        "name": "Alex Rivera",
+        "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Alex"
+      },
+      "isSyncedToDiscord": false,
+      "isSyncedToJira": false,
+      "createdAt": "2024-05-22T16:00:00Z"
+    },
+    {
+      "id": "RLS-330",
+      "title": "Internal analytics event 'page_view' double firing on fast nav",
+      "description": "When users click navigation items rapidly, the page_view event fires twice for the same destination.",
+      "priority": "P2-MED",
+      "status": "Next Sprint",
+      "reporter": {
+        "name": "Sarah Chen",
+        "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah"
+      },
+      "isSyncedToDiscord": false,
+      "isSyncedToJira": false,
+      "createdAt": "2024-05-21T11:30:00Z"
+    }
+  ]
+}

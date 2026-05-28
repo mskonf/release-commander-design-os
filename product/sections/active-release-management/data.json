@@ -1,0 +1,160 @@
+{
+  "_meta": {
+    "models": {
+      "Issue": "A bug or task identified during the release stabilization phase.",
+      "User": "A team member (Tester, Developer, or Manager) participating in the release.",
+      "Activity": "A timestamped event tracking changes or interactions with an Issue."
+    },
+    "relationships": [
+      "Issue belongs to a specific Release cycle.",
+      "Issue has one Reporter (User) and one optional Assignee (User).",
+      "Issue has many Activities triggered by various Users."
+    ]
+  },
+  "stats": {
+    "totalIssues": 142,
+    "blockers": 4,
+    "pending": 12,
+    "unassigned": 8
+  },
+  "issues": [
+    {
+      "id": "RLS-402",
+      "title": "Payment Gateway Timeout on Checkout Flow during load test",
+      "description": "During the final pre-release load test, the payment microservice began timing out on 45% of transactions originating from US-East-1. This occurs specifically during the token exchange phase with Stripe.",
+      "priority": "P0-CRIT",
+      "status": "In-Progress",
+      "reporter": {
+        "name": "Sarah Chen",
+        "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah"
+      },
+      "assignees": [
+        {
+          "name": "Alex Rivera",
+          "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Alex"
+        }
+      ],
+      "stepsToReproduce": [
+        "Initialize load test suite `locust-v4`.",
+        "Target endpoint `/api/v2/checkout/process`.",
+        "Ramp up to 500 RPS over 2 minutes."
+      ],
+      "environmentData": {
+        "region": "us-east-1",
+        "cluster": "prod-k8s-main",
+        "service": "payment-gateway-v2",
+        "error_rate": "45.2%"
+      },
+      "discordThreadUrl": "https://discord.com/channels/123/456",
+      "createdAt": "2024-05-28T09:00:00Z"
+    },
+    {
+      "id": "RLS-405",
+      "title": "Database migration script fails on replica nodes",
+      "description": "The post-deployment migration script `20240528_add_audit_log` fails to execute on read-replicas due to a permission mismatch in the staging environment.",
+      "priority": "P0-CRIT",
+      "status": "Open",
+      "reporter": {
+        "name": "Mike Smith",
+        "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Mike"
+      },
+      "assignees": [],
+      "stepsToReproduce": [
+        "Run `npm run migrate` in staging environment.",
+        "Observe exit code 1 on replica-01."
+      ],
+      "environmentData": {
+        "env": "staging",
+        "db": "postgresql-15",
+        "node": "replica-01"
+      },
+      "discordThreadUrl": "https://discord.com/channels/123/789",
+      "createdAt": "2024-05-28T10:15:00Z"
+    },
+    {
+      "id": "RLS-398",
+      "title": "WebSocket disconnects on load balancer reload",
+      "description": "Active WebSocket connections are not being gracefully drained when the Nginx load balancer reloads its configuration. Users experience immediate disconnection.",
+      "priority": "P1-HIGH",
+      "status": "Code Review",
+      "reporter": {
+        "name": "Sarah Chen",
+        "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Sarah"
+      },
+      "assignees": [
+        {
+          "name": "Jordan Lee",
+          "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Jordan"
+        }
+      ],
+      "stepsToReproduce": [
+        "Establish WebSocket connection via client.",
+        "Trigger Nginx reload: `nginx -s reload`.",
+        "Check client-side connection state."
+      ],
+      "environmentData": {
+        "component": "load-balancer",
+        "protocol": "wss"
+      },
+      "discordThreadUrl": "https://discord.com/channels/123/101",
+      "createdAt": "2024-05-27T14:20:00Z"
+    },
+    {
+      "id": "RLS-387",
+      "title": "Missing localization strings for login error",
+      "description": "The error message for 'Invalid MFA Token' is showing as `auth.errors.mfa_invalid` instead of the translated string in French and Spanish.",
+      "priority": "P2-MED",
+      "status": "QA",
+      "reporter": {
+        "name": "Elena Rossi",
+        "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Elena"
+      },
+      "assignees": [
+        {
+          "name": "Alex Rivera",
+          "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Alex"
+        }
+      ],
+      "createdAt": "2024-05-27T09:45:00Z"
+    },
+    {
+      "id": "RLS-370",
+      "title": "Update dashboard branding colors for dark mode",
+      "description": "Minor contrast issues in the new dashboard design when viewed in high-contrast dark mode.",
+      "priority": "P3-LOW",
+      "status": "Next Sprint",
+      "reporter": {
+        "name": "Jordan Lee",
+        "avatar": "https://api.dicebear.com/7.x/avataaars/svg?seed=Jordan"
+      },
+      "assignees": [],
+      "createdAt": "2024-05-26T11:00:00Z"
+    }
+  ],
+  "activities": [
+    {
+      "id": "ACT-001",
+      "issueId": "RLS-402",
+      "type": "status_change",
+      "user": "Alex Rivera",
+      "details": "Changed status from Open to In-Progress",
+      "timestamp": "2024-05-28T09:30:00Z"
+    },
+    {
+      "id": "ACT-002",
+      "issueId": "RLS-402",
+      "type": "assignment",
+      "user": "Sarah Chen",
+      "details": "Assigned issue to Alex Rivera",
+      "timestamp": "2024-05-28T09:05:00Z"
+    },
+    {
+      "id": "ACT-003",
+      "issueId": "RLS-402",
+      "type": "discord_sync",
+      "user": "System",
+      "details": "Created Discord thread #rls-402-payment-timeout",
+      "timestamp": "2024-05-28T09:00:05Z"
+    }
+  ]
+}
